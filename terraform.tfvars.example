@@ -1,0 +1,27 @@
+region = "eu-west-2"
+
+# Placeholder only. Do not commit real account IDs in this public repo.
+sandbox_account_id = "111111111111"
+
+# Pass this from the shared-services stack output.
+tgw_id = "tgw-0123456789abcdef0"
+
+# Log-archive Config delivery bucket. Replace with the real bucket name in local tfvars or CI variables.
+log_archive_bucket = "loadberry-log-archive-eu-west-2"
+
+# Temporary account IDs participating in the TGW test.
+# Add the management account ID only during the test, then set this back to [].
+# Placeholder only. Do not commit real account IDs in this public repo.
+tgw_test_account_ids = [
+  "222222222222"
+]
+
+management_test_vpc_cidr  = "10.0.0.0/16"
+shared_services_vpc_cidr  = "10.1.0.0/16"
+create_tgw_test_instance = false
+
+tags = {
+  Project     = "aws-sandbox-infra"
+  ManagedBy   = "terraform"
+  Environment = "sandbox"
+}
