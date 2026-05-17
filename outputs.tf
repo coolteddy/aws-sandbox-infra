@@ -28,22 +28,22 @@ output "private_route_table_id" {
   value       = module.vpc.private_route_table_id
 }
 
-output "sandbox_tgw_attachment_id" {
-  description = "Sandbox VPC attachment ID."
-  value       = aws_ec2_transit_gateway_vpc_attachment.sandbox.id
-}
+# output "sandbox_tgw_attachment_id" {
+#   description = "Sandbox VPC attachment ID."
+#   value       = aws_ec2_transit_gateway_vpc_attachment.sandbox.id
+# }
 
-output "tgw_test_instance_id" {
-  description = "Temporary sandbox TGW test EC2 instance ID, or null when disabled."
-  value       = var.create_tgw_test_instance ? module.tgw_test_ec2[0].instance_id : null
-}
+# output "tgw_test_instance_id" {
+#   description = "Temporary sandbox TGW test EC2 instance ID, or null when disabled."
+#   value       = var.create_tgw_test_instance ? module.tgw_test_ec2[0].instance_id : null
+# }
 
-output "tgw_test_instance_private_ip" {
-  description = "Temporary sandbox TGW test EC2 private IP, or null when disabled."
-  value       = var.create_tgw_test_instance ? module.tgw_test_ec2[0].private_ip : null
-}
+# output "tgw_test_instance_private_ip" {
+#   description = "Temporary sandbox TGW test EC2 private IP, or null when disabled."
+#   value       = var.create_tgw_test_instance ? module.tgw_test_ec2[0].private_ip : null
+# }
 
-output "tgw_test_instance_public_ip" {
-  description = "Temporary sandbox TGW test EC2 public IP, or null when disabled."
-  value       = var.create_tgw_test_instance ? module.tgw_test_ec2[0].public_ip : null
-}
+# output "tgw_test_instance_public_ip" {
+#   description = "Temporary sandbox TGW test EC2 public IP, or null when disabled."
+#   value       = var.create_tgw_test_instance ? module.tgw_test_ec2[0].public_ip : null
+# }

@@ -41,6 +41,20 @@ resource "aws_guardduty_detector" "sandbox" {
 GuardDuty enables threat detection in the sandbox account for the configured
 region.
 
+This sandbox detector is a member-account detector. It is not the organization
+GuardDuty administrator. The audit account owns the delegated-admin detector in
+`aws-security-infra` and acts as the central place for organization GuardDuty
+configuration and aggregated findings.
+
+Organization-wide GuardDuty also needs AWS Organizations trusted service access.
+That is configured from the management/security infrastructure path, not from this
+sandbox member-account baseline.
+
+For organization security services, there are three layers: GitHub OIDC lets CI assume
+the deployment role, IAM policies let that role call AWS APIs, and AWS Organizations
+trusted service access lets services such as GuardDuty and Security Hub operate across
+the organization.
+
 It looks for suspicious activity such as unusual API calls, compromised EC2
 behavior, communication with suspicious IPs, and attempts to hide activity.
 
@@ -68,6 +82,10 @@ resource "aws_securityhub_account" "sandbox" {}
 ```
 
 This enables AWS Security Hub in the sandbox account and region.
+
+This is a member-account Security Hub setup. It is not the organization delegated
+administrator. The audit account owns the delegated-admin Security Hub setup in
+`aws-security-infra` and acts as the central findings and compliance hub.
 
 Security Hub is a security findings and compliance service. It collects
 findings from AWS security services and evaluates resources against standards.
@@ -104,6 +122,15 @@ resource "aws_securityhub_standards_subscription" "cis" {
 ```
 
 This subscribes Security Hub to the CIS AWS Foundations Benchmark standard.
+
+The CIS subscription turns on a checklist of AWS security best-practice controls,
+such as root MFA, CloudTrail coverage, public S3 access, and overly open security
+groups. Security Hub reports the results as findings.
+
+AWS Foundational Security Best Practices is a broader AWS-managed standard. It covers
+more service-level posture checks, such as encrypted EBS volumes, public RDS, secure
+load balancers, ECR image scanning, Lambda settings, and S3 public access. Sandbox
+can subscribe to both standards when we want fuller workload-account coverage.
 
 The `depends_on` is important because Security Hub must be enabled before a
 standard can be enabled.
