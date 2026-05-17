@@ -24,7 +24,7 @@ jobs:
       TF_VAR_sandbox_account_id: ${{ secrets.SANDBOX_ACCOUNT_ID }}
       TF_VAR_tgw_id: ${{ vars.TGW_ID }}
       TF_VAR_log_archive_bucket: ${{ vars.LOG_ARCHIVE_BUCKET }}
-      TF_VAR_tgw_test_account_ids: ${{ vars.TGW_TEST_ACCOUNT_IDS_JSON }}
+      TF_VAR_tgw_test_account_ids: '["${{ secrets.MANAGEMENT_ACCOUNT_ID }}"]'
       TF_VAR_create_tgw_test_instance: ${{ vars.CREATE_TGW_TEST_INSTANCE }}
 
     steps:
