@@ -1,7 +1,14 @@
 name: Sandbox Apply
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "*.tf"
+      - "terraform.tfvars.example"
+      - ".github/workflows/sandbox-plan.yml"
+      - ".github/workflows/sandbox-apply.yml
 
 permissions:
   id-token: write
