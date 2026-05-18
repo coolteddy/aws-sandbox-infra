@@ -1,11 +1,3 @@
-resource "aws_guardduty_detector" "sandbox" {
-  enable = true
-
-  tags = {
-    Component = "security"
-  }
-}
-
 resource "aws_securityhub_account" "sandbox" {}
 
 resource "aws_securityhub_standards_subscription" "cis" {
