@@ -35,8 +35,11 @@ module "tgw_test_ec2" {
   create_elastic_ip = true
 
   tags = {
-    Component = "tgw-test"
-    Temporary = "true"
+    Component   = "tgw-test"
+    Temporary   = "true"
+    tenant      = "internal"
+    environment = "sandbox"
+    project     = "aws-sandbox-infra"
   }
 }
 
