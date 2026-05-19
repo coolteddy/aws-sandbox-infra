@@ -28,10 +28,10 @@ output "private_route_table_id" {
   value       = module.vpc.private_route_table_id
 }
 
-output "sandbox_tgw_attachment_id" {
-  description = "Sandbox VPC attachment ID."
-  value       = aws_ec2_transit_gateway_vpc_attachment.sandbox.id
-}
+# output "sandbox_tgw_attachment_id" {
+#   description = "Sandbox VPC attachment ID."
+#   value       = aws_ec2_transit_gateway_vpc_attachment.sandbox.id
+# }
 
 output "tgw_test_instance_id" {
   description = "Temporary sandbox TGW test EC2 instance ID, or null when disabled."
