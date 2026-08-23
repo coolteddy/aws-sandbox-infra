@@ -43,6 +43,11 @@ variable "create_tgw_test_instance" {
   default     = false
 }
 
+variable "test_user_role_arn" {
+  description = "IAM role ARN for the test 'new user' Access Entry demo (Session 5 — New user access). Local value only, set in terraform.tfvars."
+  type        = string
+}
+
 variable "tags" {
   description = "Default tags applied to sandbox resources."
   type        = map(string)

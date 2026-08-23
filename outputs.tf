@@ -47,3 +47,19 @@ output "tgw_test_instance_public_ip" {
   description = "Temporary sandbox TGW test EC2 public IP, or null when disabled."
   value       = var.create_tgw_test_instance ? module.tgw_test_ec2[0].public_ip : null
 }
+
+# Commented out alongside eks.tf — these depend on module.eks. Uncomment together.
+# output "eks_cluster_name" {
+#   description = "EKS cluster name — used with: aws eks update-kubeconfig --name <value>"
+#   value       = module.eks.cluster_name
+# }
+#
+# output "eks_cluster_endpoint" {
+#   description = "EKS cluster endpoint"
+#   value       = module.eks.cluster_endpoint
+# }
+#
+# output "eks_cluster_oidc_issuer_url" {
+#   description = "OIDC issuer URL — needed for IRSA in Session 6."
+#   value       = module.eks.cluster_oidc_issuer_url
+# }
